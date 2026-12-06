@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#241a2e">
+  <title>Pawprints VR</title>
+  <link rel="stylesheet" href="style.css">
+  <!-- Loads Babylon.js (tries: local babylon.js, then CDNs). See loader.js -->
+  <script src="loader.js"></script>
+</head>
+<body>
+  <canvas id="renderCanvas" touch-action="none"></canvas>
+
+  <!-- START SCREEN -->
+  <main id="menu">
+    <header class="brand">
+      <svg class="paw" viewBox="0 0 64 64" aria-hidden="true">
+        <ellipse cx="32" cy="42" rx="14" ry="11"/>
+        <ellipse cx="14" cy="28" rx="6" ry="8" transform="rotate(-20 14 28)"/>
+        <ellipse cx="25" cy="17" rx="6" ry="8.5" transform="rotate(-6 25 17)"/>
+        <ellipse cx="39" cy="17" rx="6" ry="8.5" transform="rotate(6 39 17)"/>
+        <ellipse cx="50" cy="28" rx="6" ry="8" transform="rotate(20 50 28)"/>
+      </svg>
+      <h1>Pawprints</h1>
+      <p class="tag">A shy little kitten has just come home with you.<br>Be patient. Earn its trust.</p>
+    </header>
+
+    <section class="actions">
+      <button id="btnVR" class="big primary" disabled>Play in VR</button>
+      <button id="btnMR" class="big secondary" disabled>Play in Mixed Reality</button>
+      <button id="btnPreview" class="big ghost" disabled>Preview on this screen</button>
+    </section>
+
+    <p id="loading" class="loading">Loading 3D engine…</p>
+
+    <section class="info">
+      <ul id="status" class="status"></ul>
+      <label class="pick">
+        Kitten personality
+        <select id="personality">
+          <option value="shy">Shy</option>
+          <option value="playful">Playful</option>
+          <option value="lazy">Lazy</option>
+          <option value="affectionate">Affectionate</option>
+          <option value="curious">Curious</option>
+          <option value="energetic">Energetic</option>
+          <option value="independent">Independent</option>
+          <option value="clingy">Clingy</option>
+          <option value="mischievous">Mischievous</option>
+        </select>
+      </label>
+      <details class="howto">
+        <summary>Controls</summary>
+        <ul>
+          <li><b>VR:</b> push the thumbstick forward and release to teleport.</li>
+          <li><b>Grip button:</b> grab the yarn ball, let go to throw it.</li>
+          <li><b>Trigger:</b> "psst!" &ndash; calls the kitten's attention.</li>
+          <li><b>Petting:</b> move a controller slowly over the kitten. Fast movements scare it.</li>
+          <li><b>Phone preview:</b> drag to look around, tap the kitten to pet it, tap the floor to drop the ball.</li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <!-- PREVIEW HUD -->
+  <div id="hud" hidden>
+    <button id="btnMenu">Menu</button>
+    <pre id="debug"></pre>
+  </div>
+
+  <!-- On-screen error log (no dev console on a phone!) -->
+  <pre id="errors" hidden></pre>
+
+  <script type="module" src="main.js"></script>
+</body>
+</html>
